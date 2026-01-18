@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Yourself</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 60px 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 16px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 1.1em;
+            margin-bottom: 48px;
+        }
+
+        .home-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 20px 32px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-present {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .btn-future {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .quiz-container {
+            display: none;
+        }
+
+        .question-card {
+            margin-bottom: 32px;
+        }
+
+        .question-number {
+            color: #a0aec0;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1em;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        .btn-nav {
+            padding: 14px 28px;
+            font-size: 1em;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="home" class="home-screen">
+            <h1>Discover Yourself</h1>
+            <p class="subtitle">A journey through present and future</p>
+            <div class="home-buttons">
+                <button class="btn btn-present" onclick="startQuiz('present')">
+                    Discover Present Self 📌
+                </button>
+                <button class="btn btn-future" onclick="startQuiz('future')">
+                    Discover Future Self 🔮
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz" class="quiz-container">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 20%"></div>
+            </div>
+            
+            <div id="questionCard" class="question-card fade-in">
+                <div class="question-number" id="questionNumber">Question 1 of 5</div>
+                <div class="question-text" id="questionText"></div>
+                <input type="text" id="answerInput" placeholder="Type your answer here...">
+            </div>
+
+            <div class="navigation">
+                <button class="btn-nav btn-back" id="backBtn" onclick="previousQuestion()">
+                    ← Back
+                </button>
+                <button class="btn-nav btn-next" id="nextBtn" onclick="nextQuestion()">
+                    Next →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            present: [
+                "What's one word that best captures your current vibe or energy?",
+                "What activity makes you lose track of time?",
+                "What's a value you hold closest right now?",
+                "Who's a fictional character you relate to most at the moment?",
+                "What's one thing people often come to you for?"
+            ],
+            future: [
+                "In one word, how do you want to feel more often in the future?",
+                "What's a hobby or skill you'd love future-you to explore or master?",
+                "Imagine your ideal day a year from now—what's one ingredient it must have?",
+                "What's a quality you'd like to embody more strongly?",
+                "If you could become known for one thing in the future, what would it be?"
+            ]
+        };
+
+        let currentQuiz = '';
+        let currentQuestion = 0;
+        let answers = {};
+
+        function startQuiz(type) {
+            currentQuiz = type;
+            currentQuestion = 0;
+            answers = {};
+            
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('quiz').classList.remove('hidden');
+            document.getElementById('quiz').classList.add('visible', 'fade-in');
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const questionText = questions[currentQuiz][currentQuestion];
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of 5`;
+            document.getElementById('questionText').textContent = questionText;
+            
+            // Load saved answer if exists
+            const savedAnswer = answers[currentQuestion] || '';
+            document.getElementById('answerInput').value = savedAnswer;
+            document.getElementById('answerInput').focus();
+            
+            // Update progress bar
+            const progress = ((currentQuestion + 1) / 5) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Update button states
+            document.getElementById('backBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').textContent = currentQuestion === 4 ? 'Finish →' : 'Next →';
+            
+            // Add fade-in animation
+            document.getElementById('questionCard').classList.remove('fade-in');
+            setTimeout(() => {
+                document.getElementById('questionCard').classList.add('fade-in');
+            }, 10);
+        }
+
+        function nextQuestion() {
+            // Save current answer
+            const answer = document.getElementById('answerInput').value.trim();
+            answers[currentQuestion] = answer;
+            
+            if (currentQuestion < 4) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                // Quiz complete
+                finishQuiz();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                // Save current answer
+                const answer = document.getElementById('answerInput').value.trim();
+                answers[currentQuestion] = answer;
+                
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            // Save final answer
+            const answer = document.getElementById('answerInput').value.trim();
+            answers[currentQuestion] = answer;
+            
+            console.log('Quiz completed!', {
+                type: currentQuiz,
+                answers: answers
+            });
+            
+            // For now, just go back to home
+            // You can replace this with a results page later
+            alert('Quiz completed! Your answers have been recorded.');
+            goHome();
+        }
+
+        function goHome() {
+            document.getElementById('quiz').classList.add('hidden');
+            document.getElementById('quiz').classList.remove('visible');
+            document.getElementById('home').classList.remove('hidden');
+        }
+
+        // Allow Enter key to go to next question
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('answerInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    nextQuestion();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
